@@ -2,6 +2,14 @@
 
 A standalone, provenance-first research service that reads conferences and talk profiles from the existing Speaker Application Tracker. It does not duplicate tracker CRUD, CFP workflow, deadlines, calendars, submissions, or dashboards.
 
+## Live deployment
+
+- API documentation: <https://conference-research-engine.vercel.app/docs>
+- Health check: <https://conference-research-engine.vercel.app/healthz>
+- Speaker Tracker: <https://fairyfox5700.github.io/speaker-application-tracker/>
+
+The hosted MVP uses in-memory snapshot and run storage. It is suitable for the deterministic fixture demonstration, but durable multi-user research runs require the planned PostgreSQL/background-worker phase.
+
 ## Implemented tracer bullet
 
 - Tracker v5 JSON snapshot ingestion with canonical hashing and idempotency.
