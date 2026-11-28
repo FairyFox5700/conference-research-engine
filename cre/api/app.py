@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from cre.domain.models import (
     ConferenceSummary,
+    LiveResearchRequest,
     ResearchRunRequest,
     ResearchRunResponse,
     RunRecord,
@@ -16,13 +17,18 @@ from cre.domain.models import (
     SnapshotRequest,
     SnapshotResponse,
 )
+from cre.live_pipeline import build_live_report
 from cre.pipeline import build_fixture_report, tracker_projection
 from cre.store import SnapshotStore
 
-app = FastAPI(title="Conference-Specific AI Research Engine", version="0.1.0")
+app = FastAPI(title="Conference-Specific AI Research Engine", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://fairyfox5700.github.io", "http://localhost:4177"],
+    allow_origins=[
+        "https://fairyfox5700.github.io",
+        "http://localhost:4177",
+        "http://127.0.0.1:4177",
+    ],
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
 )
@@ -35,7 +41,7 @@ def root() -> dict[str, str]:
     return {
         "service": "Conference-Specific AI Research Engine",
         "version": app.version,
-        "status": "mvp-fixture",
+        "status": "live-public",
         "docs": "/docs",
         "health": "/healthz",
     }
@@ -44,6 +50,13 @@ def root() -> dict[str, str]:
 @app.get("/healthz")
 def health() -> dict[str, object]:
     return {"ok": True, "version": app.version}
+
+
+@app.post("/v1/live-research")
+def create_live_research(request: LiveResearchRequest, response: Response) -> dict[str, Any]:
+    report = build_live_report(request)
+    response.headers["Cache-Control"] = "public, s-maxage=3600, stale-while-revalidate=86400"
+    return report
 
 
 @app.post("/v1/tracker-snapshots", response_model=SnapshotResponse)

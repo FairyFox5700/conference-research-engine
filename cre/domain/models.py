@@ -76,6 +76,19 @@ class ResearchOptions(BaseModel):
     provider_profile: Literal["fixture"] = "fixture"
 
 
+class LiveResearchOptions(BaseModel):
+    as_of: str
+    history_editions: int = Field(default=3, ge=1, le=5)
+    max_recommendations: int = Field(default=15, ge=10, le=20)
+
+
+class LiveResearchRequest(BaseModel):
+    source: Literal["tracker-ui"]
+    opportunity: TrackerOpportunity
+    talks: list[TrackerTalk] = Field(default_factory=list, max_length=20)
+    options: LiveResearchOptions
+
+
 class ResearchRunRequest(BaseModel):
     snapshot_id: str
     opportunity_id: str

@@ -8,8 +8,8 @@ def test_root_describes_service_and_links_api_documentation() -> None:
     assert response.status_code == 200
     assert response.json() == {
         "service": "Conference-Specific AI Research Engine",
-        "version": "0.1.0",
-        "status": "mvp-fixture",
+        "version": "0.2.0",
+        "status": "live-public",
         "docs": "/docs",
         "health": "/healthz",
     }

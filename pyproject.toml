@@ -1,17 +1,17 @@
 [project]
 name = "conference-research-engine"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence-backed, conference-specific AI research engine"
 requires-python = ">=3.14"
 dependencies = [
   "fastapi>=0.121,<1",
+  "httpx>=0.28,<1",
   "pydantic>=2.12,<3",
   "uvicorn>=0.38,<1",
 ]
 
 [dependency-groups]
 dev = [
-  "httpx>=0.28,<1",
   "mypy>=1.18,<2",
   "pytest>=9,<10",
   "pytest-cov>=7,<8",

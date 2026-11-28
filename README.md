@@ -8,19 +8,23 @@ A standalone, provenance-first research service that reads conferences and talk 
 - Health check: <https://conference-research-engine.vercel.app/healthz>
 - Speaker Tracker: <https://fairyfox5700.github.io/speaker-application-tracker/>
 
-The hosted MVP uses in-memory snapshot and run storage. It is suitable for the deterministic fixture demonstration, but durable multi-user research runs require the planned PostgreSQL/background-worker phase.
+The primary `/v1/live-research` endpoint is stateless and works with any conference record from the tracker. It retrieves the public conference page, exposed Sessionize programme data, Hacker News, and arXiv; then returns an evidence-backed report with an explicit coverage grade. Blocked or missing sources become limitations rather than invented facts.
 
-## Implemented tracer bullet
+## Implemented
 
 - Tracker v5 JSON snapshot ingestion with canonical hashing and idempotency.
 - Read-only Node adapter for the tracker's merged `SEED_OPPORTUNITIES` and `SEED_TALKS`.
 - Evidence identifiers, verbatim-excerpt checks, claim resolution, and rejection of orphan citations.
 - Deterministic topic classification, gap calculation, six-dimension recommendation scoring, and stable ranking.
 - FastAPI research-run endpoints.
+- Stateless live-public research for every tracker conference.
+- Guarded HTTPS retrieval with blocked social/login hosts and private-address rejection.
+- Deterministic multilingual topic taxonomy and curated, explicitly editorial talk templates.
+- Honest `full`, `partial`, or `none` coverage grading without padded recommendations.
 - Fixture-backed AzureDay Poland pipeline producing 10 evidence-linked recommendations.
 - Complete `cre-report/1` output and a lossy `tracker-v1` projection compatible with the tracker’s current research record shape.
 
-The fixture profile is deliberately labeled as a tracer bullet. It proves the full import → analysis → evidence validation → scoring → report path without pretending to perform live research. Live historical and current-intelligence providers are the next phase.
+The fixture profile remains for deterministic tests. The live-public profile does not use an LLM or invent engagement statistics. Conferences whose organizers do not expose an extractable historical programme receive a partial or insufficient-evidence report.
 
 ## Run
 
@@ -43,6 +47,7 @@ uv run mypy
 ## Core endpoints
 
 - `GET /healthz`
+- `POST /v1/live-research` — stateless endpoint used by the Speaker Tracker UI
 - `POST /v1/tracker-snapshots`
 - `GET /v1/tracker-snapshots/{snapshot_id}/conferences`
 - `POST /v1/research-runs`
